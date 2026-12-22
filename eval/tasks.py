@@ -21,6 +21,9 @@ class Task(BaseModel):
     checks: str = ""
 
 
+# Judges favoured the longer answer in every pilot matchup, so all arms get the
+# same target length.
+_OPEN_SUFFIX = "\n\nAnswer in about 600 words."
 _FACT_SUFFIX = "\n\nEnd your reply with one final line in the form: ANSWER: <answer>"
 _CODE_SUFFIX = (
     "\n\nUse only the Python 3 standard library. Put the complete final "
@@ -30,7 +33,7 @@ _FINAL = re.compile(r"ANSWER\**\s*:\s*(.+)", re.IGNORECASE)
 
 
 def _open(id_: str, text: str, from_june: bool = False) -> Task:
-    return Task(id=id_, kind="open", text=text, from_june=from_june)
+    return Task(id=id_, kind="open", text=text + _OPEN_SUFFIX, from_june=from_june)
 
 
 def _fact(id_: str, text: str, *accept: str) -> Task:

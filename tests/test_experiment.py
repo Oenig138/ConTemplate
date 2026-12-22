@@ -184,4 +184,6 @@ def test_summary_detects_real_and_position_only_preferences():
     assert real["decision"] == "harness better" and real["flip_rate"] == {"j": 0.0}
     biased = summarize_pair(votes(("harness", "opponent")), "panel", lengths)
     assert biased["decision"] == "inconclusive" and biased["flip_rate"] == {"j": 1.0}
-    assert decide(0.2, 0.4) == "harness worse"
+    assert decide(0.2, 0.4, 24) == "harness worse"
+    assert decide(0.6, 0.9, 2) == "too few prompts"
+    assert real["score_by_judge"] == {"j": 1.0}

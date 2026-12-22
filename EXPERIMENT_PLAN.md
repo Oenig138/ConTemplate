@@ -1,6 +1,6 @@
 # Experiment plan: do the six angles matter?
 
-*Drafted 2026-12-22. Status: plan approved, offline work done, pilot not yet run.*
+*Drafted 2026-12-22. Status: first pilot done, design amended (see below).*
 
 ## Question
 
@@ -53,6 +53,22 @@ their synthesis instructions together.
 
 Coding and factual are the untested territory where the harness might do harm.
 With 12 each they can reveal a large effect, not a subtle one.
+
+## Amendments after the first pilot (2026-12-22, before any core run)
+
+The first pilot (4 prompts, $0.53) ran cleanly, but the longer answer came out
+ahead in all 8 open matchups and no pair was of similar length. So:
+
+1. Every open prompt now ends "Answer in about 600 words", for every arm. The
+   June prompts are therefore no longer word-for-word what they were in June.
+2. No decision is reported for fewer than 20 prompts.
+3. Scores are also reported per judge, because the judges disagreed: GPT always
+   preferred the best-of-n answer, Claude and Gemini always the harness's.
+4. The core cap drops from $20 to $12.
+
+**Gate for the core run, set before the second pilot:** each opponent's total
+length on open prompts must be within 20% of the harness's, with no failed or
+truncated calls. Otherwise stop and rethink.
 
 ## Judging
 
@@ -108,7 +124,7 @@ $0.02-$0.04. Judging now costs more than generating the answers.
 | Pilot | 4 prompts, all arms, all judges | $1-2 | $4 |
 | Core: answers | 48 prompts x 5 arms | $3-7 | |
 | Core: judging | up to 576 calls | $7-12 | |
-| **Core total** | | **$10-19** | **$20** |
+| **Core total** | | **$10-19** (pilot suggests $6-9) | **$12** |
 | Ablations (conditional) | 24 prompts x 7 syntheses, 288 judge calls | $2-5 | $6 |
 
 Token counts are assumptions, mostly about hidden reasoning tokens. The pilot

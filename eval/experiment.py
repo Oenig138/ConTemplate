@@ -212,6 +212,7 @@ def build_report(store: Store, tasks: list[Task], spent: float) -> dict:
         "judged_june_prompts_only": pairs(lambda _: {t.id for t in tasks} - june),
         "graded": {},
         "arms": {},
+        "open_length_vs_harness": _length_ratios(answers, open_ids),
     }
     for kind in ("coding", "factual"):
         graded = [t for t in complete if t.kind == kind]
@@ -230,6 +231,14 @@ def build_report(store: Store, tasks: list[Task], spent: float) -> dict:
                 "failed_calls": sum(r.failed_calls for r in runs),
             }
     return report
+
+
+def _length_ratios(answers: dict, open_ids: set[str]) -> dict[str, float]:
+    """Each arm's total length on open prompts, relative to the harness."""
+    totals = {a: sum(len(answers[(p, a)].answer) for p in open_ids) for a in ARMS}
+    if not totals["harness"]:
+        return {}
+    return {a: round(n / totals["harness"], 2) for a, n in totals.items()}
 
 
 def load_settings(path: Path = SETTINGS_PATH) -> Settings:

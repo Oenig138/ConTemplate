@@ -15,6 +15,7 @@ from tests.reference_solutions import REFERENCE
 def test_prompt_set_shape():
     assert Counter(t.kind for t in CORE) == {"open": 24, "coding": 12, "factual": 12}
     assert sum(t.from_june for t in CORE) == 6
+    assert all(t.text.endswith("about 600 words.") for t in CORE + PILOT if t.kind == "open")
     ids = [t.id for t in CORE + PILOT]
     assert len(ids) == len(set(ids))
 

@@ -9,6 +9,7 @@ from statistics import mean
 from .judging import Verdict
 
 BOOTSTRAP_SAMPLES = 10_000
+MIN_PROMPTS = 20  # below this, an interval is too unreliable to support a verdict
 
 
 def judge_score(first: str, second: str) -> float | None:
@@ -27,6 +28,7 @@ def prompt_scores(verdicts: list[Verdict], opponent: str) -> tuple[dict[str, flo
         if v.opponent == opponent:
             pairs[(v.prompt_id, v.judge)][v.harness_first] = v.outcome
     by_prompt: dict[str, list[float]] = defaultdict(list)
+    by_judge: dict[str, list[float]] = defaultdict(list)
     decided: dict[str, int] = defaultdict(int)
     flips: dict[str, int] = defaultdict(int)
     unusable = 0
@@ -36,10 +38,12 @@ def prompt_scores(verdicts: list[Verdict], opponent: str) -> tuple[dict[str, flo
             unusable += 1
             continue
         by_prompt[prompt_id].append(score)
+        by_judge[judge].append(score)
         if "tie" not in orders.values():
             decided[judge] += 1
             flips[judge] += orders[True] != orders[False]
     stats = {
+        "score_by_judge": {j: round(mean(s), 3) for j, s in sorted(by_judge.items())},
         "unusable_judgements": unusable,
         "flip_rate": {j: round(flips[j] / n, 3) for j, n in decided.items()},
     }
@@ -52,8 +56,10 @@ def bootstrap_interval(scores: list[float], seed: int = 0) -> tuple[float, float
     return means[int(0.025 * len(means))], means[int(0.975 * len(means)) - 1]
 
 
-def decide(low: float, high: float) -> str:
+def decide(low: float, high: float, n: int) -> str:
     """The decision rule from EXPERIMENT_PLAN.md."""
+    if n < MIN_PROMPTS:
+        return "too few prompts"
     if low > 0.5:
         return "harness better"
     if high < 0.5:
@@ -85,7 +91,7 @@ def summarize_pair(
         "n": len(values),
         "harness_score": round(mean(values), 3),
         "interval_95": [round(low, 3), round(high, 3)],
-        "decision": decide(low, high),
+        "decision": decide(low, high, len(values)),
         "longer_answer_won": f"{longer_wins}/{decisive}",
         "score_at_similar_length": round(mean(similar), 3) if similar else None,
         "n_similar_length": len(similar),

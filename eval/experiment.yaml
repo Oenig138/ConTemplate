@@ -37,6 +37,6 @@ prices:
   "google/gemini-3.8-flash": [0.825, 4.125]
 web_fee: 0.02          # per web call; list price is about 0.007
 
-caps: {pilot: 4.0, core: 20.0}
+caps: {pilot: 4.0, core: 12.0}
 concurrency: 4         # prompts in flight
 max_samples: 16        # ceiling for best_of_n
