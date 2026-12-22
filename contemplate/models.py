@@ -46,6 +46,7 @@ class CompletionResult(BaseModel):
     usage: Usage = Field(default_factory=Usage)
     citations: list[str] = Field(default_factory=list)
     model: str = ""
+    finish_reason: str = ""  # "length" means the reply was cut off
 
 
 class BaselineResult(BaseModel):
@@ -60,6 +61,9 @@ class RoutingManifest(BaseModel):
     fast_path: bool = False
     selected: list[str] = Field(default_factory=list)
     rationale: dict[str, str] = Field(default_factory=dict)
+    # True only when routing broke and we degraded to the baseline, so a
+    # failure is never mistaken for a deliberate fast-path.
+    failed: bool = False
 
 
 class DiagnosticResult(BaseModel):

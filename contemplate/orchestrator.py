@@ -23,7 +23,7 @@ from .models import RoutingManifest
 logger = logging.getLogger("contemplate.orchestrator")
 
 _JSON_BLOCK = re.compile(r"\{.*\}", re.DOTALL)
-_SAFE_FALLBACK = RoutingManifest(fast_path=True, selected=[], rationale={})
+_SAFE_FALLBACK = RoutingManifest(fast_path=True, selected=[], rationale={}, failed=True)
 
 
 async def orchestrator_call(
