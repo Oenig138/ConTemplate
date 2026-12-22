@@ -1,6 +1,6 @@
 # Experiment plan: do the six angles matter?
 
-*Drafted 2026-12-22. Status: design frozen after two pilots; core run started.*
+*Drafted 2026-12-22. Status: completed and closed. Results are in `FINDINGS.md`. The ablations were not run.*
 
 ## Question
 

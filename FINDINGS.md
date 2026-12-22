@@ -229,3 +229,12 @@ seen, but a one-prompt difference means nothing.
   characters before the core run. In the core run the panel was 2% longer in words.
 - The harness lost one critic on two coding prompts (`calculate`, `glob_match`), and
   network errors cost best-of-n some samples on `glob_match`. Open prompts were clean.
+
+## Status: closed (2026-12-22)
+
+Raw answers, verdicts and costs for both pilots and the core run are in
+`eval/published/2026-12-22/`. Ideas left untested, should anyone return to this:
+
+- **Which part hurts:** cross the two critic types with the two synthesis prompts.
+- **Older or weaker models:** the charters may help more where there is more to fix.
+- **Charters that must propose a fix,** as the generic critic does.

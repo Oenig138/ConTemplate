@@ -1,0 +1,301 @@
+{
+  "prompts_complete": "4/4",
+  "spent_usd": 0.5283,
+  "judged": {
+    "single": {
+      "n": 2,
+      "harness_score": 0.75,
+      "interval_95": [
+        0.667,
+        0.833
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "anthropic/claude-sonnet-5.6": 0.0,
+        "google/gemini-3.8-flash": 0.0
+      }
+    },
+    "panel": {
+      "n": 2,
+      "harness_score": 0.333,
+      "interval_95": [
+        0.333,
+        0.333
+      ],
+      "decision": "harness worse",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "anthropic/claude-sonnet-5.6": 1.0,
+        "google/gemini-3.8-flash": 0.5
+      }
+    },
+    "best_of_n": {
+      "n": 2,
+      "harness_score": 0.667,
+      "interval_95": [
+        0.667,
+        0.667
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.0,
+        "anthropic/claude-sonnet-5.6": 0.0,
+        "google/gemini-3.8-flash": 0.0
+      }
+    },
+    "web_single": {
+      "n": 2,
+      "harness_score": 0.917,
+      "interval_95": [
+        0.833,
+        1.0
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "google/gemini-3.8-flash": 0.0,
+        "anthropic/claude-sonnet-5.6": 0.0
+      }
+    }
+  },
+  "judged_clean_runs_only": {
+    "single": {
+      "n": 2,
+      "harness_score": 0.75,
+      "interval_95": [
+        0.667,
+        0.833
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "anthropic/claude-sonnet-5.6": 0.0,
+        "google/gemini-3.8-flash": 0.0
+      }
+    },
+    "panel": {
+      "n": 2,
+      "harness_score": 0.333,
+      "interval_95": [
+        0.333,
+        0.333
+      ],
+      "decision": "harness worse",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "anthropic/claude-sonnet-5.6": 1.0,
+        "google/gemini-3.8-flash": 0.5
+      }
+    },
+    "best_of_n": {
+      "n": 2,
+      "harness_score": 0.667,
+      "interval_95": [
+        0.667,
+        0.667
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.0,
+        "anthropic/claude-sonnet-5.6": 0.0,
+        "google/gemini-3.8-flash": 0.0
+      }
+    },
+    "web_single": {
+      "n": 2,
+      "harness_score": 0.917,
+      "interval_95": [
+        0.833,
+        1.0
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "google/gemini-3.8-flash": 0.0,
+        "anthropic/claude-sonnet-5.6": 0.0
+      }
+    }
+  },
+  "judged_new_prompts_only": {
+    "single": {
+      "n": 2,
+      "harness_score": 0.75,
+      "interval_95": [
+        0.667,
+        0.833
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "anthropic/claude-sonnet-5.6": 0.0,
+        "google/gemini-3.8-flash": 0.0
+      }
+    },
+    "panel": {
+      "n": 2,
+      "harness_score": 0.333,
+      "interval_95": [
+        0.333,
+        0.333
+      ],
+      "decision": "harness worse",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "anthropic/claude-sonnet-5.6": 1.0,
+        "google/gemini-3.8-flash": 0.5
+      }
+    },
+    "best_of_n": {
+      "n": 2,
+      "harness_score": 0.667,
+      "interval_95": [
+        0.667,
+        0.667
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.0,
+        "anthropic/claude-sonnet-5.6": 0.0,
+        "google/gemini-3.8-flash": 0.0
+      }
+    },
+    "web_single": {
+      "n": 2,
+      "harness_score": 0.917,
+      "interval_95": [
+        0.833,
+        1.0
+      ],
+      "decision": "harness better",
+      "longer_answer_won": "2/2",
+      "score_at_similar_length": null,
+      "n_similar_length": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {
+        "openai/gpt-5.6-terra": 0.5,
+        "google/gemini-3.8-flash": 0.0,
+        "anthropic/claude-sonnet-5.6": 0.0
+      }
+    }
+  },
+  "judged_june_prompts_only": {
+    "single": {
+      "n": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {}
+    },
+    "panel": {
+      "n": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {}
+    },
+    "best_of_n": {
+      "n": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {}
+    },
+    "web_single": {
+      "n": 0,
+      "unusable_judgements": 0,
+      "flip_rate": {}
+    }
+  },
+  "graded": {
+    "coding": {
+      "single": "1/1",
+      "harness": "1/1",
+      "panel": "1/1",
+      "best_of_n": "1/1",
+      "web_single": "1/1"
+    },
+    "factual": {
+      "single": "1/1",
+      "harness": "1/1",
+      "panel": "1/1",
+      "best_of_n": "1/1",
+      "web_single": "1/1"
+    }
+  },
+  "arms": {
+    "single": {
+      "mean_cost_usd": 0.00073,
+      "mean_chars": 2201,
+      "degraded": 0,
+      "truncated_calls": 0,
+      "failed_calls": 0
+    },
+    "harness": {
+      "mean_cost_usd": 0.01512,
+      "mean_chars": 3524,
+      "degraded": 0,
+      "truncated_calls": 0,
+      "failed_calls": 0
+    },
+    "panel": {
+      "mean_cost_usd": 0.01239,
+      "mean_chars": 4291,
+      "degraded": 0,
+      "truncated_calls": 0,
+      "failed_calls": 0
+    },
+    "best_of_n": {
+      "mean_cost_usd": 0.01136,
+      "mean_chars": 2248,
+      "degraded": 0,
+      "truncated_calls": 0,
+      "failed_calls": 0
+    },
+    "web_single": {
+      "mean_cost_usd": 0.00845,
+      "mean_chars": 2780,
+      "degraded": 0,
+      "truncated_calls": 0,
+      "failed_calls": 0
+    }
+  }
+}
