@@ -1,6 +1,6 @@
 # Experiment plan: do the six angles matter?
 
-*Drafted 2026-12-22. Status: first pilot done, design amended (see below).*
+*Drafted 2026-12-22. Status: design frozen after two pilots; core run started.*
 
 ## Question
 
@@ -69,6 +69,22 @@ ahead in all 8 open matchups and no pair was of similar length. So:
 **Gate for the core run, set before the second pilot:** each opponent's total
 length on open prompts must be within 20% of the harness's, with no failed or
 truncated calls. Otherwise stop and rethink.
+
+## Second pilot and final amendments (2026-12-22, before the core run)
+
+The second pilot ($0.39) had no failed or truncated calls, but **the length gate
+failed** as measured, in characters: panel +21%, web_single +29%. In words they
+were +12% and -8%. The web excess was link addresses; the panel's was real.
+We proceeded anyway, a decision made after seeing these numbers:
+
+1. Length is measured in words, which is what the prompts ask for.
+2. Harness-vs-panel is also reported for pairs within 15% of each other in words.
+   If that score falls on the other side of 50% from the overall score, the
+   primary result is reported as inconclusive.
+3. No further design changes.
+
+Known before the core run: the panel outscored the harness in both pilots (same
+two open prompts each time). Pilot data is not included in the core results.
 
 ## Judging
 

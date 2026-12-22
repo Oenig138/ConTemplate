@@ -71,7 +71,7 @@ def summarize_pair(
     verdicts: list[Verdict], opponent: str, lengths: dict[tuple[str, str], int],
     exclude: frozenset[str] = frozenset(),
 ) -> dict:
-    """Win rate, interval, decision and length check for harness vs one arm."""
+    """Win rate, interval, decision and length check (in words) vs one arm."""
     scores, stats = prompt_scores(
         [v for v in verdicts if v.prompt_id not in exclude], opponent
     )

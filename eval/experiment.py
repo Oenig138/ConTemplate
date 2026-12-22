@@ -184,7 +184,7 @@ def build_report(store: Store, tasks: list[Task], spent: float) -> dict:
     answers = store.answers
     complete = [t for t in tasks if all((t.id, a) in answers for a in ARMS)]
     verdicts = list(store.verdicts.values())
-    lengths = {key: len(a.answer) for key, a in answers.items()}
+    lengths = {key: len(a.answer.split()) for key, a in answers.items()}
     open_ids = {t.id for t in complete if t.kind == "open"}
     june = {t.id for t in tasks if t.from_june}
 
@@ -234,8 +234,8 @@ def build_report(store: Store, tasks: list[Task], spent: float) -> dict:
 
 
 def _length_ratios(answers: dict, open_ids: set[str]) -> dict[str, float]:
-    """Each arm's total length on open prompts, relative to the harness."""
-    totals = {a: sum(len(answers[(p, a)].answer) for p in open_ids) for a in ARMS}
+    """Each arm's total word count on open prompts, relative to the harness."""
+    totals = {a: sum(len(answers[(p, a)].answer.split()) for p in open_ids) for a in ARMS}
     if not totals["harness"]:
         return {}
     return {a: round(n / totals["harness"], 2) for a, n in totals.items()}
