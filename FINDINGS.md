@@ -179,3 +179,62 @@ demographic factors? Construct the strongest case for each major explanatory
 framework and determine which offers the most convincing account of the
 conflict's trajectory. Explain why analysts from different traditions often
 reach different conclusions from the same events."
+
+---
+
+# Controlled experiment (2026-12-22)
+
+Design, decision rule and amendments: `EXPERIMENT_PLAN.md`. Worker in every role:
+DeepSeek V4.1 Flash 1214. Judges: Claude Sonnet 5.6, GPT-5.6 Terra, Gemini 3.8
+Flash, each seeing every pair in both orders. All 48 prompts completed and all 576
+verdicts were usable. OpenRouter reported $6.30 for this run, plus $0.92 for pilots.
+
+## Result: structure helps, but the six charters do not
+
+24 open prompts. 50% is even; the interval is bootstrapped over prompts.
+
+| Harness vs | Score | 95% interval | Prompts won-tied-lost | Within 15% length (n) |
+|---|---|---|---|---|
+| **Generic panel (primary)** | **25%** | **16-34%** | **3-2-19** | **24% (21)** |
+| Bare call | 73% | 61-84% | 18-2-4 | 72% (15) |
+| Best-of-n | 65% | 55-75% | 14-6-4 | 65% (18) |
+| Bare call + web | 92% | 87-97% | 24-0-0 | 89% (12) |
+
+By the rule set in advance, **the charters hurt**. All three judges favoured the
+panel (harness score: GPT 17%, Claude 21%, Gemini 38%), and it cost slightly less
+per prompt ($0.017 vs $0.019).
+
+- June's result carried over: the harness beats a bare call from a new model.
+- Extra spending alone does not explain that, since it also beat best-of-n.
+- Web access alone does not either: the web-enabled single call lost all 24.
+- Critique followed by revision seems to be what works. Generic critics did it better.
+
+| Graded prompts | Bare | Harness | Panel | Best-of-n | Bare + web |
+|---|---|---|---|---|---|
+| Coding | 11/12 | 12/12 | 11/12 | 11/12 | 12/12 |
+| Factual | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 |
+
+These prompts were too easy to separate the arms. No harm from the harness was
+seen, but a one-prompt difference means nothing.
+
+## Limitations
+
+- "The charters" means the critics' instructions, their routing, and the synthesis
+  prompt that names them. This run cannot say which of those is responsible.
+- One worker model. The charters might still help a different or larger one.
+- Judges measure preference, not truth, and may prefer the style a generic critique
+  produces. On harness-vs-panel, each judge reversed its pick on 25% of prompts when
+  the order was swapped; those count as ties.
+- The length target was added after the first pilot, and the length gate failed on
+  characters before the core run. In the core run the panel was 2% longer in words.
+- The harness lost one critic on two coding prompts (`calculate`, `glob_match`), and
+  network errors cost best-of-n some samples on `glob_match`. Open prompts were clean.
+
+## Status: closed (2026-12-22)
+
+Raw answers, verdicts and costs for both pilots and the core run are in
+`eval/published/2026-12-22/`. Ideas left untested, should anyone return to this:
+
+- **Which part hurts:** cross the two critic types with the two synthesis prompts.
+- **Older or weaker models:** the charters may help more where there is more to fix.
+- **Charters that must propose a fix,** as the generic critic does.

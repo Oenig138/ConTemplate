@@ -19,12 +19,12 @@ from .audit import persist
 from .baseline import baseline_call
 from .client import CompletionError, LLMClient
 from .config import BASELINE_CONSUMERS, Config
+from .diagnostics import run_diagnostics
 from .events import Emitter, StageEvent, noop_emitter
 from .gate import admitted_diagnostics, quality_gate, sanity_check_baseline
 from .guards import GuardResult, run_deterministic_guards
 from .models import BaselineResult, RunRecord, Usage
 from .orchestrator import orchestrator_call
-from .diagnostics import run_diagnostics
 from .synthesis import synthesis_call
 
 logger = logging.getLogger("contemplate.pipeline")
@@ -39,15 +39,20 @@ async def run_harness(
     force_empirical: bool | None = None,
     persist_record: bool = True,
     emit: Emitter = noop_emitter,
+    baseline: BaselineResult | None = None,
 ) -> RunRecord:
-    """Run the full harness for one prompt and return its audit record."""
+    """Run the full harness for one prompt and return its audit record.
+
+    Pass `baseline` to refine an existing answer (paired evals) instead of
+    generating one; its usage is then not part of this run's total.
+    """
     client.reset_usage()
     ceiling = config.ceiling(dial)
     emit(StageEvent(type="run_started", payload={"prompt": prompt, "dial": dial}))
     guards = run_deterministic_guards(prompt, config.specs, force_empirical=force_empirical)
 
     baseline, manifest = await asyncio.gather(
-        baseline_call(client, config, prompt),
+        _provided(baseline) if baseline else baseline_call(client, config, prompt),
         orchestrator_call(client, config, prompt, ceiling),
     )
     emit(StageEvent(type="baseline_done", payload={"status": baseline.status}))
@@ -69,9 +74,14 @@ async def run_harness(
         guards=guards.forced,
     )
 
+    routing_failure = "orchestrator_failed" if manifest.failed else None
+
     # Fast-path: orchestrator wants none and no guard forces one (spec §A.3 §3).
     if manifest.fast_path and not guards:
-        return _finalize(client, record, baseline.answer, fast_path=True, persist_record=persist_record, emit=emit)
+        return _finalize(
+            client, record, baseline.answer, fast_path=True, fallback=routing_failure,
+            persist_record=persist_record, emit=emit,
+        )
 
     selected = _merge_selection(manifest.selected, guards, ceiling)
     emit(StageEvent(type="selection_done", payload={"selected": selected, "guards": guards.forced}))
@@ -101,7 +111,13 @@ async def run_harness(
 
     emit(StageEvent(type="synthesis_started", payload={"admitted": [a.tool_id for a in admitted]}))
     answer, fallback = await _synthesize(client, config, prompt, baseline.answer, manifest.rationale, admitted)
+    fallback = fallback or routing_failure
     return _finalize(client, record, answer, fallback=fallback, persist_record=persist_record, emit=emit)
+
+
+async def _provided(baseline: BaselineResult) -> BaselineResult:
+    """Awaitable wrapper so a supplied baseline fits the parallel first step."""
+    return baseline
 
 
 def _merge_selection(selected: list[str], guards: GuardResult, ceiling: int) -> list[str]:

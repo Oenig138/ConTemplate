@@ -21,7 +21,14 @@ logger = logging.getLogger("contemplate.client")
 
 
 class CompletionError(RuntimeError):
-    """A hard failure of an LLM call (network, API, or empty response)."""
+    """A hard failure of an LLM call (network, API, or empty response).
+
+    `usage` is set when the provider billed the call anyway.
+    """
+
+    def __init__(self, message: str, usage: Usage | None = None) -> None:
+        super().__init__(message)
+        self.usage = usage
 
 
 class LLMClient:
@@ -50,6 +57,7 @@ class LLMClient:
         temperature: float,
         json_mode: bool = False,
         web: bool = False,
+        max_tokens: int | None = None,
     ) -> CompletionResult:
         """One chat completion. Raises CompletionError on failure or empty text."""
         extra_body = self._build_extra_body(web=web)
@@ -59,6 +67,8 @@ class LLMClient:
             "temperature": temperature,
             "extra_body": extra_body,
         }
+        if max_tokens is not None:
+            kwargs["max_tokens"] = max_tokens
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
 
@@ -68,18 +78,21 @@ class LLMClient:
             logger.warning("LLM call failed (model=%s): %s", model, exc)
             raise CompletionError(str(exc)) from exc
 
+        # Record usage before validating: an empty reply is still billed.
+        usage = _extract_usage(resp)
+        self.usage_log.append(usage)
+
         choice = resp.choices[0] if resp.choices else None
         text = (choice.message.content if choice and choice.message else None) or ""
         if not text.strip():
-            raise CompletionError(f"empty response from {model}")
+            raise CompletionError(f"empty response from {model}", usage=usage)
 
-        usage = _extract_usage(resp)
-        self.usage_log.append(usage)
         return CompletionResult(
             text=text,
             usage=usage,
             citations=_extract_citations(choice),
             model=getattr(resp, "model", model),
+            finish_reason=getattr(choice, "finish_reason", None) or "",
         )
 
     def _build_extra_body(self, *, web: bool) -> dict[str, Any]:

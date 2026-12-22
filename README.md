@@ -7,6 +7,9 @@ integrating the results into a single decisive answer.
 
 See `concept-and-spec.md` for the full concept and the architecture rationale.
 
+**Tested in December 2026:** the harness beat a single call from the same model, but
+lost to a panel of generic critics at similar cost. See `FINDINGS.md`.
+
 ## Architecture
 
 ```
